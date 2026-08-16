@@ -46,44 +46,4 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content" />
     </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/row_dynamic_color"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:layout_marginTop="8dp">
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/settings_dynamic_color"
-            android:textSize="16sp"
-            android:textColor="?attr/colorOnSurface" />
-
-        <com.google.android.material.materialswitch.MaterialSwitch
-            android:id="@+id/switch_dynamic_color"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
-    </LinearLayout>
-
-    <TextView
-        android:id="@+id/label_theme_color"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/settings_theme_color"
-        android:textSize="16sp"
-        android:textColor="?attr/colorOnSurface" />
-
-    <LinearLayout
-        android:id="@+id/ll_color_picker"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="8dp"
-        android:weightSum="6" />
 </LinearLayout>

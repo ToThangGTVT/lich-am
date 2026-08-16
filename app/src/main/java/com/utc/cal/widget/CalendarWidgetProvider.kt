@@ -30,42 +30,24 @@ internal fun updateAppWidget(
     appWidgetId: Int
 ) {
     val views = RemoteViews(context.packageName, R.layout.widget_calendar)
-    
+
     val settings = com.utc.cal.WidgetSettingsManager(context)
     val showLunar = settings.showLunarDate
-    var primaryColor = settings.widgetThemeColor
-    if (settings.useDynamicColor && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
-        primaryColor = context.resources.getColor(android.R.color.system_accent1_500, context.theme)
-    }
-    
-    if (settings.widgetThemeColor == 0xFFFFFFFF.toInt() && !(settings.useDynamicColor && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S)) {
-        primaryColor = android.graphics.Color.parseColor("#0A56D9")
-    }
-    
-    val bgResId = if (settings.useDynamicColor && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
-        R.drawable.widget_bg_dynamic
-    } else {
-        when (settings.widgetThemeColor) {
-            0xFF8C1D18.toInt() -> R.drawable.widget_bg_0
-            0xFF21005D.toInt() -> R.drawable.widget_bg_1
-            0xFF006874.toInt() -> R.drawable.widget_bg_2
-            0xFF1A6C30.toInt() -> R.drawable.widget_bg_3
-            0xFF6C5E0F.toInt() -> R.drawable.widget_bg_4
-            0xFFFFFFFF.toInt() -> R.drawable.widget_bg_5
-            else -> R.drawable.widget_bg_0
-        }
-    }
-    views.setInt(R.id.widget_root, "setBackgroundResource", bgResId)
-    views.setTextColor(R.id.widget_day, primaryColor)
-    views.setTextColor(R.id.widget_month_year, primaryColor)
-    views.setTextColor(R.id.widget_lunar_date, primaryColor)
 
-    
+    val accentColor = WidgetTheme.accent(context)
+    val textColor = WidgetTheme.text(context)
+
+    views.setInt(R.id.widget_root, "setBackgroundResource", WidgetTheme.BACKGROUND)
+    views.setTextColor(R.id.widget_day, accentColor)
+    views.setTextColor(R.id.widget_month_year, textColor)
+    views.setTextColor(R.id.widget_day_of_week, accentColor)
+    views.setTextColor(R.id.widget_lunar_date, textColor)
+
     val calendar = Calendar.getInstance()
     val day = calendar.get(Calendar.DAY_OF_MONTH)
     val month = calendar.get(Calendar.MONTH) + 1
     val year = calendar.get(Calendar.YEAR)
-    
+
     val dayOfWeekList = listOf("Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy")
     val dayOfWeek = dayOfWeekList[calendar.get(Calendar.DAY_OF_WEEK) - 1]
 
@@ -77,13 +59,11 @@ internal fun updateAppWidget(
     views.setTextViewText(R.id.widget_day_of_week, dayOfWeek)
     if (showLunar) {
         views.setTextViewText(R.id.widget_lunar_date, lunarText)
-        views.setTextViewTextSize(R.id.widget_day, android.util.TypedValue.COMPLEX_UNIT_SP, 64f)
+        views.setTextViewTextSize(R.id.widget_day, android.util.TypedValue.COMPLEX_UNIT_SP, 54f)
     } else {
         views.setTextViewText(R.id.widget_lunar_date, "")
-        views.setTextViewTextSize(R.id.widget_day, android.util.TypedValue.COMPLEX_UNIT_SP, 80f)
+        views.setTextViewTextSize(R.id.widget_day, android.util.TypedValue.COMPLEX_UNIT_SP, 68f)
     }
-    views.setTextColor(R.id.widget_day_of_week, primaryColor)
-
 
     // Setup click intent to open main activity
     val intent = Intent(context, MainActivity::class.java)

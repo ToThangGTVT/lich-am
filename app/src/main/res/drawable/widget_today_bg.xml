@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Vòng tròn đánh dấu ngày hôm nay trên widget lịch tháng. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="oval">
-    <solid android:color="#EADDFF" />
+    <solid android:color="@color/widget_today_background" />
     <size android:width="32dp" android:height="32dp" />
 </shape>

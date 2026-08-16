@@ -12,9 +12,9 @@
         android:id="@+id/widget_month_year"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Tháng 5, 2024"
-        android:textColor="#B3261E"
-        android:textSize="18sp"
+        android:text="Tháng 8, 2026"
+        android:textColor="@color/widget_text"
+        android:textSize="15sp"
         android:textStyle="bold" android:textFontWeight="600"
         android:gravity="center"
         android:textAllCaps="true"
@@ -24,7 +24,7 @@
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="#F2B8B5" />
+        android:background="@color/widget_divider" />
 
     <!-- Body -->
     <LinearLayout
@@ -38,10 +38,10 @@
             android:id="@+id/widget_day"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="15"
-            android:textSize="64sp"
-            android:textStyle="normal" android:textFontWeight="500"
-            android:textColor="#8C1D18"
+            android:text="12"
+            android:textSize="54sp"
+            android:textStyle="bold" android:textFontWeight="600"
+            android:textColor="@color/widget_accent"
             android:includeFontPadding="false" />
 
         <TextView
@@ -49,8 +49,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Thứ Tư"
-            android:textSize="16sp"
-            android:textColor="#410E0B"
+            android:textSize="14sp"
+            android:textColor="@color/widget_accent"
             android:textAllCaps="true"
             android:textStyle="bold" android:textFontWeight="600" />
 
@@ -59,9 +59,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="15/4 (ÂL)"
-            android:textSize="16sp"
-            android:textColor="#8C1D18"
+            android:text="30/6 (ÂL)"
+            android:textSize="14sp"
+            android:textColor="@color/widget_text"
             android:textStyle="bold" android:textFontWeight="600" />
     </LinearLayout>
 

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nền ngày hôm nay khi widget là hình chữ nhật: khối bo góc ôm theo ô ngày.
+     Inset để không dính sát ô bên cạnh. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="2dp"
+    android:insetRight="2dp"
+    android:insetTop="1dp"
+    android:insetBottom="1dp">
+    <shape android:shape="rectangle">
+        <solid android:color="@color/widget_today_background" />
+        <corners android:radius="6dp" />
+    </shape>
+</inset>

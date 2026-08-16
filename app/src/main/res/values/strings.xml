@@ -1,5 +1,8 @@
 <resources>
     <string name="app_name">Lịch Âm</string>
+    <!-- Nhãn widget: sắp xếp theo bảng chữ cái nên "Lịch tháng" luôn đứng trước "Ngày hôm nay" -->
+    <string name="widget_month_label">Lịch tháng</string>
+    <string name="widget_day_label">Ngày hôm nay</string>
     <string name="widget_description">Widget xem lịch nhanh trên màn hình chính</string>
     <string name="widget_month_description">Widget xem lịch tháng trên màn hình chính</string>
 
@@ -15,9 +18,6 @@
     <string name="settings_title">Cài đặt Widget</string>
     <string name="settings_show_lunar">Hiện âm lịch</string>
     <string name="settings_start_monday">Bắt đầu tuần bằng Thứ Hai</string>
-    <string name="settings_dynamic_color">Dùng màu hệ thống (Android 12+)</string>
-    <string name="settings_theme_color">Màu chủ đạo</string>
     <string name="save">Lưu</string>
     <string name="cancel">Hủy</string>
-    <string name="selected">Đã chọn</string>
 </resources>

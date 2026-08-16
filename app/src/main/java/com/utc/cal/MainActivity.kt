@@ -4,20 +4,14 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Intent
 import android.graphics.Color
-import android.graphics.drawable.GradientDrawable
-import android.os.Build
 import android.os.Bundle
 import android.view.Gravity
-import android.view.View
-import android.widget.FrameLayout
-import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.materialswitch.MaterialSwitch
 import com.utc.cal.databinding.ActivityMainBinding
 import com.utc.cal.databinding.DialogSettingsBinding
 import com.utc.cal.widget.CalendarWidgetProvider
@@ -32,15 +26,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var pagerAdapter: MonthPagerAdapter
 
     private var selectedDate: Calendar = Calendar.getInstance()
-
-    private val themeColors = listOf(
-        0xFF8C1D18.toInt(),
-        0xFF21005D.toInt(),
-        0xFF006874.toInt(),
-        0xFF1A6C30.toInt(),
-        0xFF6C5E0F.toInt(),
-        0xFFFFFFFF.toInt()
-    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -143,63 +128,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun showSettingsDialog() {
         val dialogBinding = DialogSettingsBinding.inflate(layoutInflater)
-        val canUseDynamic = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
         dialogBinding.switchShowLunar.isChecked = settings.showLunarDate
         dialogBinding.switchStartMonday.isChecked = settings.startOnMonday
-        dialogBinding.switchDynamicColor.isChecked = settings.useDynamicColor
-        if (!canUseDynamic) dialogBinding.rowDynamicColor.visibility = View.GONE
-
-        var selectedColor = settings.widgetThemeColor
-        val checkViews = mutableListOf<Pair<Int, ImageView>>()
-
-        fun refreshChecks() {
-            checkViews.forEach { (c, check) ->
-                check.visibility = if (c == selectedColor) View.VISIBLE else View.GONE
-            }
-        }
-
-        val sizePx = dp(40)
-        val checkPx = dp(24)
-        themeColors.forEach { c ->
-            val frame = FrameLayout(this).apply {
-                layoutParams = LinearLayout.LayoutParams(
-                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
-                )
-            }
-            val circle = View(this).apply {
-                layoutParams = FrameLayout.LayoutParams(sizePx, sizePx, Gravity.CENTER)
-                background = GradientDrawable().apply {
-                    shape = GradientDrawable.OVAL
-                    setColor(c)
-                    if (c == 0xFFFFFFFF.toInt()) setStroke(dp(1), Color.LTGRAY)
-                }
-            }
-            val check = ImageView(this).apply {
-                layoutParams = FrameLayout.LayoutParams(checkPx, checkPx, Gravity.CENTER)
-                setImageResource(R.drawable.ic_check)
-                setColorFilter(if (c == 0xFFFFFFFF.toInt()) Color.BLACK else Color.WHITE)
-                visibility = View.GONE
-            }
-            frame.addView(circle)
-            frame.addView(check)
-            frame.setOnClickListener {
-                selectedColor = c
-                refreshChecks()
-            }
-            dialogBinding.llColorPicker.addView(frame)
-            checkViews.add(c to check)
-        }
-        refreshChecks()
-
-        fun updateColorVisibility() {
-            val showColors = !(canUseDynamic && dialogBinding.switchDynamicColor.isChecked)
-            val vis = if (showColors) View.VISIBLE else View.GONE
-            dialogBinding.labelThemeColor.visibility = vis
-            dialogBinding.llColorPicker.visibility = vis
-        }
-        dialogBinding.switchDynamicColor.setOnCheckedChangeListener { _, _ -> updateColorVisibility() }
-        updateColorVisibility()
 
         MaterialAlertDialogBuilder(this)
             .setTitle(R.string.settings_title)
@@ -207,8 +138,6 @@ class MainActivity : AppCompatActivity() {
             .setPositiveButton(R.string.save) { _, _ ->
                 settings.showLunarDate = dialogBinding.switchShowLunar.isChecked
                 settings.startOnMonday = dialogBinding.switchStartMonday.isChecked
-                if (canUseDynamic) settings.useDynamicColor = dialogBinding.switchDynamicColor.isChecked
-                settings.widgetThemeColor = selectedColor
 
                 // Refresh the in-app calendar (week start may have changed)
                 pagerAdapter.startOnMonday = settings.startOnMonday
@@ -232,6 +161,4 @@ class MainActivity : AppCompatActivity() {
             sendBroadcast(intent)
         }
     }
-
-    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 }

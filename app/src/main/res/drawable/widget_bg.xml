@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Nền widget: luôn trắng, không cho tuỳ chỉnh màu. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="#FFF1F0" />
+    <solid android:color="@color/widget_background" />
     <corners android:radius="24dp" />
 </shape>
